@@ -70,6 +70,7 @@ func shoot():
 	board.spawn_missile()
 
 func crash():
+	board.death_player.play()
 	board.game_active = false
 	board.respawn_player()
 

@@ -3,6 +3,10 @@
 [ext_resource type="Script" uid="uid://gwhh3odhou1d" path="res://Asteroids/Scripts/board.gd" id="1_g8v5v"]
 [ext_resource type="PackedScene" uid="uid://veaka5fydjot" path="res://Asteroids/Scenes/ship.tscn" id="2_f1f32"]
 [ext_resource type="FontFile" uid="uid://n7kbvhodq18g" path="res://Fonts/PixelOperator8.ttf" id="3_l4xel"]
+[ext_resource type="AudioStream" uid="uid://dqlde84qrm4we" path="res://SFX/explosion.mp3" id="4_qqule"]
+[ext_resource type="AudioStream" uid="uid://bhxex3p4f5l2m" path="res://SFX/shoot.mp3" id="5_i8vjm"]
+[ext_resource type="AudioStream" uid="uid://cjad4b8gk5ki6" path="res://SFX/oneup.mp3" id="6_c1m1i"]
+[ext_resource type="AudioStream" uid="uid://hbwme8kegn15" path="res://SFX/death.mp3" id="7_x3mga"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_qqule"]
 font = ExtResource("3_l4xel")
@@ -28,9 +32,9 @@ anchors_preset = 0
 offset_right = 800.0
 offset_bottom = 600.0
 script = ExtResource("1_g8v5v")
-max_pos = Vector2(768, 588)
-min_pos = Vector2(32, 48)
-height = 500
+max_pos = Vector2(768, 536)
+min_pos = Vector2(32, 60)
+height = 476
 spawn_radius = 450
 target_radius = 100.0
 asteroid_speed_range = Vector2(20, 30)
@@ -47,7 +51,7 @@ color = Color(0, 0, 0, 1)
 [node name="Ship" parent="." unique_id=965651394 node_paths=PackedStringArray("board") instance=ExtResource("2_f1f32")]
 shot_cooldown = 0.2
 acceleration = 100.0
-rotation_speed = 90.0
+rotation_speed = 120.0
 max_speed = 150.0
 board = NodePath("..")
 
@@ -67,7 +71,7 @@ offset_bottom = 600.0
 layout_mode = 0
 offset_top = 568.0
 offset_right = 800.0
-offset_bottom = 600.0
+offset_bottom = 800.0
 color = Color(0.53333336, 0.53333336, 0.53333336, 1)
 
 [node name="BorderLeft" type="ColorRect" parent="Border" unique_id=1005467269]
@@ -194,3 +198,18 @@ to quit game"
 label_settings = SubResource("LabelSettings_x3mga")
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="SoundPlayers" type="Node2D" parent="." unique_id=1741548655]
+position = Vector2(400, 300)
+
+[node name="ExplosionPlayer" type="AudioStreamPlayer2D" parent="SoundPlayers" unique_id=327220592]
+stream = ExtResource("4_qqule")
+
+[node name="ShootPlayer" type="AudioStreamPlayer2D" parent="SoundPlayers" unique_id=1441310429]
+stream = ExtResource("5_i8vjm")
+
+[node name="OneupPlayer" type="AudioStreamPlayer2D" parent="SoundPlayers" unique_id=750142065]
+stream = ExtResource("6_c1m1i")
+
+[node name="DeathPlayer" type="AudioStreamPlayer2D" parent="SoundPlayers" unique_id=1873368724]
+stream = ExtResource("7_x3mga")

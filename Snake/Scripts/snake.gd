@@ -172,6 +172,7 @@ func move():
 	# check for a fruit, if there is one, increase body length
 	# otherwise, remove the last tail position from the array
 	if board.fruit_check(new_pos):
+		board.pickup_player.play()
 		increase_length(next_tail)
 		if current_length == (board.board_size * board.board_size):
 			board.win()

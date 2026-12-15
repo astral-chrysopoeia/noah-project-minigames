@@ -14,6 +14,9 @@ var game_won
 @onready var you_win_text: Label = $GameOverScreen/YouWin
 @onready var fruit_scene = preload("res://Snake/Scenes/fruit.tscn")
 @onready var start_prompt: Label = $Board/StartPrompt
+@onready var pickup_player: AudioStreamPlayer2D = $SoundPlayers/PickupPlayer
+@onready var death_player: AudioStreamPlayer2D = $SoundPlayers/DeathPlayer
+@onready var win_player: AudioStreamPlayer2D = $SoundPlayers/WinPlayer
 
 func _ready():
 	start()
@@ -89,9 +92,11 @@ func game_over():
 	if game_won:
 		you_win_text.show()
 		game_over_text.hide()
+		win_player.play()
 	else:
 		you_win_text.hide()
 		game_over_text.show()
+		death_player.play()
 	game_over_screen.show()
 	if snake.score > BestScores.snake_highscore:
 		BestScores.snake_highscore = snake.score

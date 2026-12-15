@@ -13,6 +13,13 @@ class_name BreakoutBoard
 @onready var game_over_screen: Control = $GameOverScreen
 @onready var win_text: Label = $GameOverScreen/WinText
 @onready var game_over_text: Label = $GameOverScreen/GameOverText
+@onready var oneup_player: AudioStreamPlayer2D = $SoundPlayers/OneupPlayer
+@onready var hit_player: AudioStreamPlayer2D = $SoundPlayers/HitPlayer
+@onready var break_player: AudioStreamPlayer2D = $SoundPlayers/BreakPlayer
+@onready var win_player: AudioStreamPlayer2D = $SoundPlayers/WinPlayer
+@onready var death_player: AudioStreamPlayer2D = $SoundPlayers/DeathPlayer
+@onready var next_level_player: AudioStreamPlayer2D = $SoundPlayers/NextLevelPlayer
+@onready var bounce_player: AudioStreamPlayer2D = $SoundPlayers/BouncePlayer
 
 var score: int
 var game_active : bool
@@ -94,6 +101,7 @@ func _on_bottom_wall_body_entered(body: Node2D) -> void:
 		ball.moving = false
 		game_active = false
 		dead = true
+		death_player.play()
 		await get_tree().create_timer(.5).timeout
 		if current_lives <= 0:
 			game_over(false)
@@ -115,6 +123,7 @@ func next_level():
 	spawn_ball()
 	update_score_display()
 	update_lives_display()
+	next_level_player.play()
 
 func spawn_ball():
 	dead = false
@@ -154,6 +163,7 @@ func oneup():
 	current_lives = clampi(current_lives + 1, 0, max_lives)
 	score_since_oneup -= oneup_score
 	update_lives_display()
+	oneup_player.play()
 
 func game_over(win: bool):
 	dead = true
@@ -167,6 +177,7 @@ func game_over(win: bool):
 	if win:
 		win_text.show()
 		game_over_text.hide()
+		win_player.play()
 	else:
 		win_text.hide()
 		game_over_text.show()

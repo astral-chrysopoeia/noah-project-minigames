@@ -36,7 +36,9 @@ func despawn():
 func _on_body_entered(body: Node2D) -> void:
 	if body is AsteroidLarge:
 		body.split()
+		board.explosion_player.play()
 		despawn()
 	elif body is AsteroidSmall:
 		body.destroy()
+		board.explosion_player.play()
 		despawn()

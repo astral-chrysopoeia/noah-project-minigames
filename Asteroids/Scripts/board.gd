@@ -14,6 +14,10 @@ class_name AsteroidsBoard
 @onready var best_score_label: Label = $HUD/BestScore
 @onready var life_display: Node2D = $HUD/LifeTracker
 @onready var game_over_screen: Control = $GameOverScreen
+@onready var explosion_player: AudioStreamPlayer2D = $SoundPlayers/ExplosionPlayer
+@onready var shoot_player: AudioStreamPlayer2D = $SoundPlayers/ShootPlayer
+@onready var oneup_player: AudioStreamPlayer2D = $SoundPlayers/OneupPlayer
+@onready var death_player: AudioStreamPlayer2D = $SoundPlayers/DeathPlayer
 
 var current_score : int
 var current_lives : int
@@ -27,6 +31,7 @@ var max_large_asteroids : int
 var max_total_asteroids : int
 
 @export var starting_lives := 3
+@export var max_lives := 16
 @export var oneup_score := 5000
 @export var max_pos := Vector2(768, 568)
 @export var min_pos := Vector2(32, 32)
@@ -132,6 +137,7 @@ func spawn_missile():
 	missile.direction = ship.direction
 	missile.speed = missile_base_speed
 	missile.lifespan = missile_lifespan
+	shoot_player.play()
 
 func respawn_player():
 	dead = true
@@ -154,9 +160,12 @@ func gameover():
 	game_over_screen.show()
 	if current_score > BestScores.asteroids_highscore:
 		BestScores.asteroids_highscore = current_score
+	#BestScores.update_highscore("asteroids", current_score, self)
 	update_best()
 
 func update_lives():
+	if current_lives > 16:
+		current_lives = 16
 	var last_lives_update = life_display.get_child_count()
 	if last_lives_update == current_lives:
 		return
@@ -179,11 +188,18 @@ func update_score(score: int):
 	current_score_label.text = "Score: " + str(current_score)
 	score_since_oneup += score
 	if score_since_oneup >= oneup_score:
+		oneup_player.play()
 		current_lives += 1
 		update_lives()
 		score_since_oneup -= oneup_score
 		max_large_asteroids += 1
 		max_total_asteroids += 2
 
+func get_player_name():
+	var player_name:= "AAA"
+	
+	return player_name
+
 func update_best():
 	best_score_label.text = "Best: " + str(BestScores.asteroids_highscore)
+	#best_score_label.text = "Best: " + str(BestScores.asteroids_highscores["Score_1"][1]_

@@ -35,10 +35,13 @@ func _physics_process(delta: float) -> void:
 	if collision_info:
 		var collider = collision_info.get_collider()
 		if collider is BreakoutPaddle:
+			board.bounce_player.play()
 			direction_vector = calculate_paddle_bounce(collision_info, collider)
 		else:
 			if collider is BreakoutBrick:
 				collider.hit()
+			else:
+				board.bounce_player.play()
 			direction_vector = direction_vector.bounce(collision_info.get_normal())
 
 func calculate_paddle_bounce(collision: KinematicCollision2D, paddle: Node2D) -> Vector2:

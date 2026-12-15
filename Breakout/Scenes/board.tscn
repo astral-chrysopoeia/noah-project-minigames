@@ -4,6 +4,11 @@
 [ext_resource type="Script" uid="uid://bl3vqv6nxgw46" path="res://Breakout/Scripts/board.gd" id="1_x2rpc"]
 [ext_resource type="PackedScene" uid="uid://dfh2l2u2vxcc7" path="res://Breakout/Scenes/ball.tscn" id="2_x2rpc"]
 [ext_resource type="FontFile" uid="uid://n7kbvhodq18g" path="res://Fonts/PixelOperator8.ttf" id="2_xhn7e"]
+[ext_resource type="AudioStream" uid="uid://cjad4b8gk5ki6" path="res://SFX/oneup.mp3" id="5_gpo0v"]
+[ext_resource type="AudioStream" uid="uid://hbwme8kegn15" path="res://SFX/death.mp3" id="6_302rw"]
+[ext_resource type="AudioStream" uid="uid://lmedfyoo7teb" path="res://SFX/levelup.mp3" id="6_vax2o"]
+[ext_resource type="AudioStream" uid="uid://bb1wbu0u6cr6h" path="res://SFX/win.mp3" id="7_li2gj"]
+[ext_resource type="AudioStream" uid="uid://cmhm1wb8ehiu" path="res://SFX/bounce.mp3" id="9_li2gj"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_x2rpc"]
 font = ExtResource("2_xhn7e")
@@ -35,6 +40,7 @@ font_size = 24
 layout_mode = 3
 anchors_preset = 0
 script = ExtResource("1_x2rpc")
+end_level = 9
 
 [node name="Screen" type="Node2D" parent="." unique_id=551235858]
 
@@ -211,5 +217,30 @@ to quit game"
 label_settings = SubResource("LabelSettings_vax2o")
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="SoundPlayers" type="Node2D" parent="." unique_id=910971268]
+
+[node name="HitPlayer" type="AudioStreamPlayer2D" parent="SoundPlayers" unique_id=1753696961]
+stream = ExtResource("9_li2gj")
+pitch_scale = 0.75
+
+[node name="BreakPlayer" type="AudioStreamPlayer2D" parent="SoundPlayers" unique_id=941242605]
+stream = ExtResource("9_li2gj")
+pitch_scale = 0.5
+
+[node name="OneupPlayer" type="AudioStreamPlayer2D" parent="SoundPlayers" unique_id=193011397]
+stream = ExtResource("5_gpo0v")
+
+[node name="NextLevelPlayer" type="AudioStreamPlayer2D" parent="SoundPlayers" unique_id=2011316688]
+stream = ExtResource("6_vax2o")
+
+[node name="WinPlayer" type="AudioStreamPlayer2D" parent="SoundPlayers" unique_id=1581729385]
+stream = ExtResource("7_li2gj")
+
+[node name="DeathPlayer" type="AudioStreamPlayer2D" parent="SoundPlayers" unique_id=1735300723]
+stream = ExtResource("6_302rw")
+
+[node name="BouncePlayer" type="AudioStreamPlayer2D" parent="SoundPlayers" unique_id=519574293]
+stream = ExtResource("9_li2gj")
 
 [connection signal="body_entered" from="Walls/BottomWall" to="." method="_on_bottom_wall_body_entered"]

@@ -3,6 +3,9 @@
 [ext_resource type="Script" uid="uid://dc35hiijcjoqc" path="res://Snake/Scripts/board.gd" id="1_5c3n7"]
 [ext_resource type="PackedScene" uid="uid://crajca73rtwe5" path="res://Snake/Scenes/snake.tscn" id="1_n6362"]
 [ext_resource type="FontFile" uid="uid://n7kbvhodq18g" path="res://Fonts/PixelOperator8.ttf" id="3_5c3n7"]
+[ext_resource type="AudioStream" uid="uid://cjad4b8gk5ki6" path="res://SFX/oneup.mp3" id="4_ogi73"]
+[ext_resource type="AudioStream" uid="uid://hbwme8kegn15" path="res://SFX/death.mp3" id="5_v2fcl"]
+[ext_resource type="AudioStream" uid="uid://bb1wbu0u6cr6h" path="res://SFX/win.mp3" id="6_qny6f"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_4lmdn"]
 font = ExtResource("3_5c3n7")
@@ -71,6 +74,7 @@ offset_bottom = 272.0
 color = Color(0, 0, 0, 1)
 
 [node name="StartPrompt" type="Label" parent="Board" unique_id=1661683773]
+visible = false
 offset_left = -75.0
 offset_right = 75.0
 offset_bottom = 51.0
@@ -91,6 +95,7 @@ board = NodePath("..")
 position = Vector2(-248, -232)
 
 [node name="GameOverScreen" type="Node2D" parent="." unique_id=738248667]
+visible = false
 position = Vector2(-268, -368)
 
 [node name="Screen" type="ColorRect" parent="GameOverScreen" unique_id=795165896]
@@ -160,3 +165,14 @@ offset_bottom = 28.0
 text = "Best: "
 label_settings = SubResource("LabelSettings_v2fcl")
 vertical_alignment = 1
+
+[node name="SoundPlayers" type="Node2D" parent="." unique_id=1160907765]
+
+[node name="PickupPlayer" type="AudioStreamPlayer2D" parent="SoundPlayers" unique_id=159579088]
+stream = ExtResource("4_ogi73")
+
+[node name="DeathPlayer" type="AudioStreamPlayer2D" parent="SoundPlayers" unique_id=711436417]
+stream = ExtResource("5_v2fcl")
+
+[node name="WinPlayer" type="AudioStreamPlayer2D" parent="SoundPlayers" unique_id=1773094926]
+stream = ExtResource("6_qny6f")

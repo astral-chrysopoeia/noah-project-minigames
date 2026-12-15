@@ -1,0 +1,80 @@
+[gd_scene format=3 uid="uid://b6pd3u5pkne7o"]
+
+[ext_resource type="Script" uid="uid://08copnway7xj" path="res://Globals/name_prompt.gd" id="1_d8rme"]
+[ext_resource type="FontFile" uid="uid://n7kbvhodq18g" path="res://Fonts/PixelOperator8.ttf" id="1_uiogv"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_d8rme"]
+font = ExtResource("1_uiogv")
+
+[sub_resource type="LabelSettings" id="LabelSettings_c85e8"]
+font = ExtResource("1_uiogv")
+
+[sub_resource type="LabelSettings" id="LabelSettings_gexu1"]
+font = ExtResource("1_uiogv")
+
+[sub_resource type="LabelSettings" id="LabelSettings_yte3j"]
+font = ExtResource("1_uiogv")
+font_size = 32
+
+[sub_resource type="LabelSettings" id="LabelSettings_4g2eo"]
+font = ExtResource("1_uiogv")
+font_size = 32
+
+[sub_resource type="LabelSettings" id="LabelSettings_v1i77"]
+font = ExtResource("1_uiogv")
+font_size = 32
+
+[node name="NamePrompt" type="Control" unique_id=131872725]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 600.0
+offset_bottom = 600.0
+script = ExtResource("1_d8rme")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1565972614]
+layout_mode = 0
+offset_right = 600.0
+offset_bottom = 600.0
+color = Color(0, 0, 0, 0.6)
+
+[node name="ScoreLabel" type="Label" parent="." unique_id=1573340975]
+layout_mode = 0
+offset_right = 102.0
+offset_bottom = 16.0
+text = "Score: 0"
+label_settings = SubResource("LabelSettings_d8rme")
+
+[node name="EnterName" type="Label" parent="." unique_id=1556165516]
+layout_mode = 0
+offset_right = 200.0
+offset_bottom = 16.0
+text = "Enter Your Name"
+label_settings = SubResource("LabelSettings_c85e8")
+
+[node name="Accept" type="Label" parent="." unique_id=415815699]
+layout_mode = 0
+offset_right = 82.0
+offset_bottom = 23.0
+text = "Accept"
+label_settings = SubResource("LabelSettings_gexu1")
+
+[node name="Letter1" type="Label" parent="." unique_id=343961270]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+text = "A"
+label_settings = SubResource("LabelSettings_yte3j")
+
+[node name="Letter2" type="Label" parent="." unique_id=273254171]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+text = "A"
+label_settings = SubResource("LabelSettings_4g2eo")
+
+[node name="Letter3" type="Label" parent="." unique_id=621133755]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+text = "A"
+label_settings = SubResource("LabelSettings_v1i77")

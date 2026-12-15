@@ -14,9 +14,11 @@ func hit():
 	health -= 1
 	if health <= 0:
 		break_brick()
+		board.break_player.play()
 	else:
 		var points = score / 2
 		board.update_score(points)
+		board.hit_player.play()
 		update_color()
 
 func update_color():
