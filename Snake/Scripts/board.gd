@@ -17,6 +17,8 @@ var game_won
 @onready var pickup_player: AudioStreamPlayer2D = $SoundPlayers/PickupPlayer
 @onready var death_player: AudioStreamPlayer2D = $SoundPlayers/DeathPlayer
 @onready var win_player: AudioStreamPlayer2D = $SoundPlayers/WinPlayer
+@onready var turn_player: AudioStreamPlayer2D = $SoundPlayers/TurnPlayer
+@onready var move_player: AudioStreamPlayer2D = $SoundPlayers/MovePlayer
 
 func _ready():
 	start()
@@ -102,6 +104,18 @@ func game_over():
 		BestScores.snake_highscore = snake.score
 		# Dusty, put code here to boost sanity when setting a highscore
 	update_best()
+
+func play_turn(direction: String):
+	match direction:
+		"up":
+			turn_player.pitch_scale = 1.0
+		"down":
+			turn_player.pitch_scale = 1.0
+		"left":
+			turn_player.pitch_scale = 1.5
+		"right":
+			turn_player.pitch_scale = 0.75
+	turn_player.play()
 
 func play_again():
 	# reload the scene to play again

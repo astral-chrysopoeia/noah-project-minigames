@@ -12,6 +12,7 @@ var time_since_shot : float
 var can_shoot : bool
 var current_speed : float
 var direction : float
+var accelerating : bool
 
 func _ready():
 	spawn()
@@ -43,7 +44,10 @@ func _physics_process(delta: float) -> void:
 	acceleration_direction = -1 * clampf(acceleration_direction, -1, 1)
 	current_speed += acceleration_direction * acceleration * delta
 	if acceleration_direction == 0:
+		accelerating = false
 		current_speed -= acceleration * delta
+	else:
+		accelerating = true
 	current_speed = clampf(current_speed, 0, max_speed)
 	position += Vector2.UP.rotated(direction) * current_speed * delta
 	loop_check()
@@ -70,6 +74,8 @@ func shoot():
 	board.spawn_missile()
 
 func crash():
+	if board.thruster_player.playing:
+		board.thruster_player.stop()
 	board.death_player.play()
 	board.game_active = false
 	board.respawn_player()

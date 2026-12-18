@@ -120,6 +120,7 @@ func turn_up():
 	current_direction = directions.UP
 	head.rotation_degrees = 0
 	moved_since_turn = false
+	board.play_turn("up")
 
 func turn_right():
 	if not moved_since_turn or current_direction == directions.RIGHT or current_direction == directions.LEFT:
@@ -127,6 +128,7 @@ func turn_right():
 	current_direction = directions.RIGHT
 	head.rotation_degrees = 90
 	moved_since_turn = false
+	board.play_turn("right")
 
 func turn_down():
 	if not moved_since_turn or current_direction == directions.DOWN or current_direction == directions.UP:
@@ -134,6 +136,7 @@ func turn_down():
 	current_direction = directions.DOWN
 	head.rotation_degrees = 180
 	moved_since_turn = false
+	board.play_turn("down")
 
 func turn_left():
 	if not moved_since_turn or current_direction == directions.LEFT or current_direction == directions.RIGHT:
@@ -141,6 +144,7 @@ func turn_left():
 	current_direction = directions.LEFT
 	head.rotation_degrees = 270
 	moved_since_turn = false
+	board.play_turn("left")
 
 func move():
 	# find new position of head
@@ -181,6 +185,7 @@ func move():
 	if occupied_positions.size() > current_length:
 		occupied_positions.remove_at(current_length)
 	moved_since_turn = true
+	board.move_player.play()
 
 func move_body_segments(pos):
 	# loops through the body segments, moving each one to the previous one's location

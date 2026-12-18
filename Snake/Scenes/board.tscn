@@ -6,6 +6,8 @@
 [ext_resource type="AudioStream" uid="uid://cjad4b8gk5ki6" path="res://SFX/oneup.mp3" id="4_ogi73"]
 [ext_resource type="AudioStream" uid="uid://hbwme8kegn15" path="res://SFX/death.mp3" id="5_v2fcl"]
 [ext_resource type="AudioStream" uid="uid://bb1wbu0u6cr6h" path="res://SFX/win.mp3" id="6_qny6f"]
+[ext_resource type="AudioStream" uid="uid://cmhm1wb8ehiu" path="res://SFX/bounce.mp3" id="7_4lmdn"]
+[ext_resource type="AudioStream" uid="uid://cwmsdd7xdyqdt" path="res://SFX/click.mp3" id="8_fiu24"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_4lmdn"]
 font = ExtResource("3_5c3n7")
@@ -176,3 +178,10 @@ stream = ExtResource("5_v2fcl")
 
 [node name="WinPlayer" type="AudioStreamPlayer2D" parent="SoundPlayers" unique_id=1773094926]
 stream = ExtResource("6_qny6f")
+
+[node name="TurnPlayer" type="AudioStreamPlayer2D" parent="SoundPlayers" unique_id=976161347]
+stream = ExtResource("7_4lmdn")
+
+[node name="MovePlayer" type="AudioStreamPlayer2D" parent="SoundPlayers" unique_id=1179860746]
+stream = ExtResource("8_fiu24")
+volume_db = -20.0

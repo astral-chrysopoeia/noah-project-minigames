@@ -7,6 +7,7 @@
 [ext_resource type="AudioStream" uid="uid://bhxex3p4f5l2m" path="res://SFX/shoot.mp3" id="5_i8vjm"]
 [ext_resource type="AudioStream" uid="uid://cjad4b8gk5ki6" path="res://SFX/oneup.mp3" id="6_c1m1i"]
 [ext_resource type="AudioStream" uid="uid://hbwme8kegn15" path="res://SFX/death.mp3" id="7_x3mga"]
+[ext_resource type="AudioStream" uid="uid://m5ltcxblnw8t" path="res://SFX/thruster.mp3" id="8_mvwf8"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_qqule"]
 font = ExtResource("3_l4xel")
@@ -213,3 +214,6 @@ stream = ExtResource("6_c1m1i")
 
 [node name="DeathPlayer" type="AudioStreamPlayer2D" parent="SoundPlayers" unique_id=1873368724]
 stream = ExtResource("7_x3mga")
+
+[node name="ThrusterPlayer" type="AudioStreamPlayer2D" parent="SoundPlayers" unique_id=1982770569]
+stream = ExtResource("8_mvwf8")

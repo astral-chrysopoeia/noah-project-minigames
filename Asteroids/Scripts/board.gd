@@ -18,6 +18,7 @@ class_name AsteroidsBoard
 @onready var shoot_player: AudioStreamPlayer2D = $SoundPlayers/ShootPlayer
 @onready var oneup_player: AudioStreamPlayer2D = $SoundPlayers/OneupPlayer
 @onready var death_player: AudioStreamPlayer2D = $SoundPlayers/DeathPlayer
+@onready var thruster_player: AudioStreamPlayer2D = $SoundPlayers/ThrusterPlayer
 
 var current_score : int
 var current_lives : int
@@ -83,6 +84,10 @@ func _process(delta: float) -> void:
 	time_since_asteroid_spawn += delta
 	if time_since_asteroid_spawn >= asteroid_spawn_cooldown and asteroid_spawn_check():
 		spawn_large_asteroid()
+	if ship.accelerating and not thruster_player.playing:
+		thruster_player.play()
+	elif not ship.accelerating:
+		thruster_player.stop()
 
 func asteroid_spawn_check():
 	var valid = true

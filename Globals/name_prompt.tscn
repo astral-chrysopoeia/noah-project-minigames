@@ -14,15 +14,15 @@ font = ExtResource("1_uiogv")
 
 [sub_resource type="LabelSettings" id="LabelSettings_yte3j"]
 font = ExtResource("1_uiogv")
-font_size = 32
+font_size = 48
 
 [sub_resource type="LabelSettings" id="LabelSettings_4g2eo"]
 font = ExtResource("1_uiogv")
-font_size = 32
+font_size = 48
 
 [sub_resource type="LabelSettings" id="LabelSettings_v1i77"]
 font = ExtResource("1_uiogv")
-font_size = 32
+font_size = 48
 
 [node name="NamePrompt" type="Control" unique_id=131872725]
 layout_mode = 3
@@ -31,7 +31,7 @@ offset_right = 600.0
 offset_bottom = 600.0
 script = ExtResource("1_d8rme")
 
-[node name="ColorRect" type="ColorRect" parent="." unique_id=1565972614]
+[node name="Background" type="ColorRect" parent="." unique_id=1565972614]
 layout_mode = 0
 offset_right = 600.0
 offset_bottom = 600.0
@@ -39,42 +39,65 @@ color = Color(0, 0, 0, 0.6)
 
 [node name="ScoreLabel" type="Label" parent="." unique_id=1573340975]
 layout_mode = 0
-offset_right = 102.0
-offset_bottom = 16.0
-text = "Score: 0"
+offset_left = 228.0
+offset_top = 155.0
+offset_right = 372.0
+offset_bottom = 190.0
+text = "Your score:
+0"
 label_settings = SubResource("LabelSettings_d8rme")
+horizontal_alignment = 1
 
 [node name="EnterName" type="Label" parent="." unique_id=1556165516]
 layout_mode = 0
-offset_right = 200.0
-offset_bottom = 16.0
+offset_left = 200.0
+offset_top = 219.0
+offset_right = 400.0
+offset_bottom = 235.0
 text = "Enter Your Name"
 label_settings = SubResource("LabelSettings_c85e8")
 
 [node name="Accept" type="Label" parent="." unique_id=415815699]
 layout_mode = 0
-offset_right = 82.0
-offset_bottom = 23.0
-text = "Accept"
+offset_left = 242.0
+offset_top = 459.0
+offset_right = 358.0
+offset_bottom = 494.0
+text = "Press E
+to Accept"
 label_settings = SubResource("LabelSettings_gexu1")
+horizontal_alignment = 1
 
 [node name="Letter1" type="Label" parent="." unique_id=343961270]
 layout_mode = 0
-offset_right = 40.0
-offset_bottom = 23.0
+offset_left = 205.0
+offset_top = 300.0
+offset_right = 247.0
+offset_bottom = 348.0
 text = "A"
 label_settings = SubResource("LabelSettings_yte3j")
 
 [node name="Letter2" type="Label" parent="." unique_id=273254171]
 layout_mode = 0
-offset_right = 40.0
-offset_bottom = 23.0
+offset_left = 279.0
+offset_top = 300.0
+offset_right = 321.0
+offset_bottom = 348.0
 text = "A"
 label_settings = SubResource("LabelSettings_4g2eo")
 
 [node name="Letter3" type="Label" parent="." unique_id=621133755]
 layout_mode = 0
-offset_right = 40.0
-offset_bottom = 23.0
+offset_left = 353.0
+offset_top = 300.0
+offset_right = 395.0
+offset_bottom = 348.0
 text = "A"
 label_settings = SubResource("LabelSettings_v1i77")
+
+[node name="Selector" type="ColorRect" parent="." unique_id=2090033915]
+layout_mode = 0
+offset_left = 205.0
+offset_top = 348.0
+offset_right = 247.0
+offset_bottom = 352.0
